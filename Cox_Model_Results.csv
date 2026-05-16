@@ -1,0 +1,6 @@
+"Variable","Hazard_Ratio","CI_Lower","CI_Upper","P_Value"
+"Primary_CohortYOPDAC",0.729,0.319,1.665,0.4531
+"genderMALE",0.931,0.425,2.038,0.8576
+"Stage_GroupAdvanced",2.368,0.638,8.791,0.1976
+"Grade_GroupG2",1.97,0.549,7.063,0.298
+"Grade_GroupG3_G4",2.656,0.639,11.04,0.1791

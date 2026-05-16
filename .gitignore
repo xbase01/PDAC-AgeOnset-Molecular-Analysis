@@ -1,0 +1,17 @@
+# Large data files
+GDCdata/
+*.rds
+TCGA_PAAD_Mutect2_MAF.csv
+TCGA_PAAD_Filtered_MAF.csv
+TCGA_PAAD_Clinical_Raw.csv
+DESeq2_YOPDAC_vs_AOPDAC_all.csv
+MANIFEST.txt
+
+# R session files
+.RData
+.Rhistory
+.Rprofile
+
+# System files
+.DS_Store
+Thumbs.db
