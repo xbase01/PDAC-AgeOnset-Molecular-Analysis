@@ -1,0 +1,42 @@
+Research Methods
+
+3. Methods
+3.1 Data Source and Study Design
+This study constitutes a secondary analysis of publicly available genomic and clinical data retrieved from The Cancer Genome Atlas Pancreatic Adenocarcinoma (TCGA-PAAD) project, accessed via the National Cancer Institute Genomic Data Commons (GDC) portal (https://portal.gdc.cancer.gov/). A retrospective cohort design was employed to compare molecular and clinical characteristics between age-stratified patient groups. All analyses were conducted in accordance with TCGA data use policies, and no additional ethical approval was required as all data were de-identified.
+
+3.2 Patient Cohort Definition and Age Stratification
+A total of 185 patients with pancreatic neoplasms were initially retrieved from the TCGA-PAAD project. Cases were restricted to histologically confirmed pancreatic ductal adenocarcinoma (PDAC) by filtering on the histological_type field, retaining only entries annotated as "Pancreas-Adenocarcinoma Ductal Type" or equivalent adenocarcinoma subtypes. This yielded a final analytical cohort of 179 patients.
+
+Patients were stratified into two age groups based on age at initial pathologic diagnosis:
+
+Young-Onset PDAC (YOPDAC): Age ≤ 55 years (n = 38)
+Average-Onset PDAC (AOPDAC): Age ≥ 70 years (n = 69)
+Patients aged 56–69 years were excluded to create biologically and clinically distinct comparison groups.
+To assess the robustness of findings and facilitate comparison with studies employing alternative age thresholds, a pre-specified sensitivity analysis was conducted using secondary cutoffs of ≤ 50 years for YOPDAC (n = 23) and ≥ 65 years for AOPDAC (n = 98).
+
+3.3 Somatic Mutation Data and Frequency Analysis
+Somatic mutation data were obtained from the GDC portal using the Masked Somatic Mutation data type, processed through the Aliquot Ensemble Somatic Variant Merging and Masking workflow. Raw mutation annotation format (MAF) files were downloaded for all 180 available tumor samples. Only primary tumor samples (TCGA sample code 01) were retained. Mutations were further restricted to non-silent variant classifications, including: Missense Mutation, Nonsense Mutation, Frame Shift Deletion, Frame Shift Insertion, Splice Site, Translation Start Site, Nonstop Mutation, In-Frame Deletion, and In-Frame Insertion.
+
+Mutation frequencies of four established PDAC driver genes — KRAS, TP53, SMAD4, and CDKN2A — were calculated as the proportion of patients harboring at least one non-silent somatic mutation in each gene per cohort. Between-group differences in mutation frequencies were assessed using Fisher's Exact Test, with a two-sided significance threshold of p < 0.05. To correct for multiple comparisons across the four genes, Benjamini-Hochberg False Discovery Rate (FDR) adjustment was applied. All mutation analyses were performed in R (version 4.3.3) using the maftools and data.table packages.
+
+3.4 Survival Analysis
+Overall survival (OS) was defined as the time from initial pathologic diagnosis to death from any cause, or censored at the date of last follow-up. Survival time was derived from the days_to_death variable where available, with days_to_last_followup used for censored observations. Vital status was encoded as a binary event indicator (1 = deceased, 0 = censored).
+
+Survival analyses were restricted to patients in the primary YOPDAC and AOPDAC cohorts with complete survival data (n = 85; YOPDAC = 31, AOPDAC = 54). Kaplan-Meier survival curves were constructed for each age group and compared using the log-rank test. Median overall survival with 95% confidence intervals was estimated using the Kaplan-Meier method.
+
+Multivariable Cox Proportional Hazards regression was performed to estimate the adjusted hazard ratio (HR) for YOPDAC versus AOPDAC, controlling for gender, pathologic stage, and histologic grade. Pathologic stage was collapsed into two clinically meaningful groups: Localized (Stages I–II) and Advanced (Stages III–IV). Histologic grade was categorized as G1, G2, or G3/G4. The proportional hazards (PH) assumption was evaluated using Schoenfeld residuals via the cox.zph() function. As pathologic stage violated the PH assumption (p = 0.036), a stratified Cox model incorporating stage as a stratification variable was fitted as a sensitivity check. Survival analyses were conducted using the survival and survminer packages in R (version 4.3.3).
+
+3.5 Differential Gene Expression Analysis
+RNA sequencing data (STAR-derived unstranded raw counts) were obtained for 178 primary tumor samples from the TCGA-PAAD project via the TCGAbiolinks R package. Count data were matched to the clinical cohort assignments using TCGA patient barcodes, yielding 37 YOPDAC and 64 AOPDAC samples with complete RNA-Seq and clinical data.
+
+Differential gene expression (DGE) analysis was performed using DESeq2 (version 1.42.x), implementing the negative binomial generalized linear model framework. Patient gender was included as a covariate in the design formula to control for sex-related confounding effects. Genes with fewer than 10 counts in fewer than 10 samples were excluded prior to analysis, retaining 24,953 genes for testing. Log2 fold-change estimates were regularized using the apeglm shrinkage estimator to reduce noise in low-count genes.
+
+Differentially expressed genes (DEGs) were defined as those with an adjusted p-value < 0.05 (Benjamini-Hochberg correction) and an absolute log2 fold change > 1. Gene annotation was performed by mapping Ensembl gene identifiers to HGNC gene symbols using the org.Hs.eg.db annotation database.
+
+3.6 Pathway Enrichment Analysis
+To identify molecular pathways distinguishing YOPDAC from AOPDAC, functional enrichment analysis was conducted on the set of significant DEGs using the clusterProfiler R package. Gene Ontology Biological Process (GO-BP) enrichment and Kyoto Encyclopedia of Genes and Genomes (KEGG) pathway enrichment were performed using the enrichGO() and enrichKEGG() functions, respectively. Gene symbols were converted to Entrez IDs using the bitr() function. Enrichment significance was assessed using the Benjamini-Hochberg method with a corrected p-value threshold of 0.05. Results were visualized as dot plots displaying the top 15 enriched terms per analysis.
+
+3.7 Statistical Software and Reproducibility
+All statistical analyses were performed using R version 4.3.3 ("Angel Food Cake") within a reproducible Conda environment running on Ubuntu Linux. Key packages included TCGAbiolinks (v2.30.0), DESeq2 (v1.42.x), maftools (v2.18.x), survival, survminer, clusterProfiler, and ggplot2. All analysis scripts, processed results, and figures are publicly available in the project repository.
+
+
